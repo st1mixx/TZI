@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHA-256 Хешування</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SHA-256 Хешування</h1>
+            <p class="subtitle">Демонстрація роботи криптографічного алгоритму SHA-256</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <label for="inputText">Введіть текст для хешування:</label>
+                <textarea 
+                    id="inputText" 
+                    placeholder="Введіть будь-який текст..."
+                    rows="5"
+                ></textarea>
+                <button id="hashBtn" class="btn-primary">Обчислити хеш</button>
+            </div>
+
+            <div class="output-section">
+                <h3>Результат хешування:</h3>
+                <div class="hash-output" id="hashOutput">
+                    <span class="placeholder">Хеш з'явиться тут після обчислення</span>
+                </div>
+                <button id="copyBtn" class="btn-secondary" disabled>Копіювати хеш</button>
+            </div>
+
+            <div class="verify-section">
+                <h3>Перевірка вірності хешу:</h3>
+                <label for="verifyText">Введіть текст для перевірки:</label>
+                <textarea 
+                    id="verifyText" 
+                    placeholder="Введіть текст..."
+                    rows="3"
+                ></textarea>
+                <label for="verifyHash">Введіть хеш для порівняння:</label>
+                <input 
+                    type="text" 
+                    id="verifyHash" 
+                    placeholder="Вставте SHA-256 хеш..."
+                />
+                <button id="verifyBtn" class="btn-verify">Перевірити</button>
+                <div id="verifyResult" class="verify-result"></div>
+            </div>
+
+            <div class="examples-section">
+                <h3>Приклади хешування:</h3>
+                <div class="example-item">
+                    <strong>Вхід:</strong> Hello World
+                    <br>
+                    <strong>SHA-256:</strong> <code>a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e</code>
+                </div>
+                <div class="example-item">
+                    <strong>Вхід:</strong> hello world (з малої літери)
+                    <br>
+                    <strong>SHA-256:</strong> <code>b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9</code>
+                </div>
+                <div class="example-item">
+                    <strong>Примітка:</strong> Навіть мінімальна зміна вхідних даних призводить до повністю іншого хешу
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Демонстрація SHA-256</p>
+        </footer>
+    </div>
+
+    <div id="notification" class="notification">
+        Хеш скопійовано в буфер обміну!
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
